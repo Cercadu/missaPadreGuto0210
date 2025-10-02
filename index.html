@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Músicas para Missa - 15 anos do Padre Guto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #60a5fa;
+            --light: #dbeafe;
+            --dark: #1e3a8a;
+            --font-size: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #eff6ff, #dbeafe);
+            color: var(--dark);
+            font-size: var(--font-size);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .celebration-info {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .liturgy-section {
+            background: white;
+            margin: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .liturgy-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .liturgy-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .liturgy-header h2 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .liturgy-icon {
+            font-size: 1.2rem;
+        }
+        
+        .liturgy-arrow {
+            transition: transform 0.3s;
+        }
+        
+        .liturgy-content {
+            background-color: white;
+            display: none;
+            border-left: 3px solid var(--accent);
+            padding: 20px;
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+        
+        .liturgy-content.expanded {
+            display: block;
+        }
+        
+        .liturgy-role {
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 15px;
+        }
+        
+        .liturgy-response {
+            font-style: italic;
+            color: var(--secondary);
+            margin-left: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .font-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .font-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .font-btn:hover {
+            transform: scale(1.1);
+            background: var(--secondary);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            width: 180px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+            background: transparent;
+        }
+        
+        .music-list {
+            padding: 15px;
+        }
+        
+        .moment-section {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            scroll-margin-top: 80px;
+        }
+        
+        .moment-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .moment-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .moment-header h2 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .moment-icon {
+            font-size: 1.1rem;
+        }
+        
+        .moment-arrow {
+            transition: transform 0.3s;
+        }
+        
+        .moment-content {
+            background-color: white;
+            display: none;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .moment-content.expanded {
+            display: block;
+        }
+        
+        .song-item {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .song-item:last-child {
+            border-bottom: none;
+        }
+        
+        .song-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .song-key {
+            background-color: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .song-lyrics {
+            white-space: pre-line;
+            line-height: 1.8;
+            padding: 15px;
+            background-color: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            margin-top: 10px;
+            font-size: calc(var(--font-size) + 2px);
+            text-align: center;
+        }
+        
+        .chord {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .liturgy-menu {
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .liturgy-menu h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .liturgy-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .liturgy-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: var(--light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .liturgy-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .liturgy-link i {
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+        
+        .action-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --font-size: 15px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .moment-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .search-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .liturgy-links {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            :root {
+                --font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+            }
+            
+            .moment-header {
+                padding: 12px;
+            }
+            
+            .song-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-decoration"></div>
+            <div class="header-content">
+                <h1><i class="fas fa-cross"></i> Músicas para Missa</h1>
+                <div class="subtitle">Celebração dos 15 anos de Sacerdócio</div>
+                <div class="subtitle">Padre Guto</div>
+                <div class="celebration-info">
+                    <i class="fas fa-calendar-alt"></i> 
+                    <span id="current-date"></span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Liturgia do Dia Expansível -->
+        <div class="liturgy-section">
+            <div class="liturgy-header">
+                <h2><i class="fas fa-book-bible liturgy-icon"></i> Liturgia do Dia</h2>
+                <span class="liturgy-arrow">▼</span>
+            </div>
+            <div class="liturgy-content">
+📖 <strong>Missa do Dia</strong>
+
+Quinta-feira, 2 de Outubro de 2025
+Santos Anjos da Guarda, Memória – 26ª Semana do Tempo Comum
+(Cor litúrgica: branco)
+
+<strong>RITOS INICIAIS</strong>
+
+<span class="liturgy-role">Sacerdote:</span> Em nome do Pai, do Filho ✠ e do Espírito Santo.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Amém.</span>
+
+<span class="liturgy-role">Sacerdote:</span> A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Bendito seja Deus, que nos reuniu no amor de Cristo.</span>
+
+(Segue o Ato Penitencial e, se previsto, o Glória.)
+
+<strong>LITURGIA DA PALAVRA</strong>
+<strong>Primeira Leitura</strong> – Êxodo 23,20-23
+
+<span class="liturgy-role">Leitor:</span> Leitura do Livro do Êxodo.
+
+Assim diz o Senhor:
+"Vou enviar um anjo que vá à tua frente, que te guarde pelo caminho e te conduza ao lugar que te preparei.
+Respeita-o e ouve a sua voz. Não lhe sejas rebelde, porque não suportará as vossas transgressões, e nele está o meu nome.
+Se ouvires a sua voz e fizeres tudo o que eu disser, serei inimigo dos teus inimigos e adversário dos teus adversários.
+O meu anjo irá à tua frente e te conduzirá à terra dos amorreus, dos hititas, dos fereseus, dos cananeus, dos heveus e dos jebuseus, e eu os exterminarei".
+
+<span class="liturgy-role">Leitor:</span> Palavra do Senhor.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Graças a Deus.</span>
+
+<strong>Salmo Responsorial</strong> – Sl 90(91),1-2.3-4.5-6.10-11
+
+<span class="liturgy-role">R.</span> <span class="liturgy-response">O Senhor deu uma ordem aos seus anjos, / para em todos os caminhos te guardarem.</span>
+
+Quem habita ao abrigo do Altíssimo
+e vive à sombra do Senhor onipotente,
+diz ao Senhor: "Sois meu refúgio e proteção,
+sois o meu Deus, no qual confio inteiramente".
+<span class="liturgy-role">R.</span> <span class="liturgy-response">O Senhor deu uma ordem aos seus anjos, / para em todos os caminhos te guardarem.</span>
+
+Do caçador e do seu laço ele te livra.
+Ele te salva da palavra que destrói.
+Com suas asas haverá de proteger-te,
+com seu escudo e suas armas, defender-te.
+<span class="liturgy-role">R.</span> <span class="liturgy-response">O Senhor deu uma ordem aos seus anjos, / para em todos os caminhos te guardarem.</span>
+
+Não temerás terror algum durante a noite
+nem a flecha disparada em pleno dia;
+nem a peste que caminha pelo escuro
+nem a desgraça que devasta ao meio-dia.
+<span class="liturgy-role">R.</span> <span class="liturgy-response">O Senhor deu uma ordem aos seus anjos, / para em todos os caminhos te guardarem.</span>
+
+Nenhum mal há de chegar perto de ti,
+nem a desgraça baterá à tua porta;
+pois o Senhor deu uma ordem a seus anjos
+para em todos os caminhos te guardarem.
+<span class="liturgy-role">R.</span> <span class="liturgy-response">O Senhor deu uma ordem aos seus anjos, / para em todos os caminhos te guardarem.</span>
+
+<strong>Aclamação ao Evangelho</strong> – Sl 102(103),21
+
+<span class="liturgy-role">R.</span> <span class="liturgy-response">Aleluia, Aleluia, Aleluia.</span>
+<span class="liturgy-role">V.</span> Bendizei ao Senhor Deus, os seus poderes,
+seus ministros que fazeis sua vontade!
+
+<strong>Evangelho</strong> – Mateus 18,1-5.10
+
+<span class="liturgy-role">Sacerdote:</span> O Senhor esteja convosco.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Ele está no meio de nós.</span>
+
+<span class="liturgy-role">Sacerdote:</span> Proclamação do Evangelho de Jesus Cristo segundo Mateus.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Glória a vós, Senhor.</span>
+
+Naquela hora, os discípulos aproximaram-se de Jesus e perguntaram:
+"Quem é o maior no Reino dos Céus?"
+Jesus chamou uma criança, colocou-a no meio deles e disse:
+"Em verdade vos digo: se não vos converterdes e não vos tornardes como crianças, não entrareis no Reino dos Céus.
+Quem se faz pequeno como esta criança, esse é o maior no Reino dos Céus.
+E quem recebe em meu nome uma criança como esta, é a mim que recebe.
+Não desprezeis nenhum desses pequeninos, pois eu vos digo que os seus anjos nos céus veem sem cessar a face do meu Pai que está nos céus."
+
+<span class="liturgy-role">Sacerdote:</span> Palavra da Salvação.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Glória a vós, Senhor.</span>
+
+<strong>LITURGIA EUCARÍSTICA</strong>
+
+(Apresentação das oferendas e oração sobre as oferendas próprias do dia.)
+
+<strong>Oração Eucarística</strong>
+
+<span class="liturgy-role">Sacerdote:</span> O Senhor esteja convosco.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Ele está no meio de nós.</span>
+
+<span class="liturgy-role">Sacerdote:</span> Corações ao alto.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">O nosso coração está em Deus.</span>
+
+<span class="liturgy-role">Sacerdote:</span> Demos graças ao Senhor, nosso Deus.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">É nosso dever e nossa salvação.</span>
+
+(Segue o Prefácio dos Anjos, o Santo, a consagração, e o Mistério da fé:)
+
+<span class="liturgy-role">Assembleia (aclamação):</span>
+<span class="liturgy-response">Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!</span>
+(ou outra fórmula prevista no Missal)
+
+<strong>RITOS FINAIS</strong>
+
+<span class="liturgy-role">Sacerdote:</span> O Senhor esteja convosco.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Ele está no meio de nós.</span>
+
+<span class="liturgy-role">Sacerdote:</span> Abençoe-vos Deus Todo-Poderoso, Pai ✠ e Filho e Espírito Santo.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Amém.</span>
+
+<span class="liturgy-role">Sacerdote:</span> Ide em paz, e o Senhor vos acompanhe.
+<span class="liturgy-role">Assembleia:</span> <span class="liturgy-response">Graças a Deus.</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="font-controls">
+                <span>Tamanho da fonte:</span>
+                <button class="font-btn" id="decrease-font" title="Diminuir fonte">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="font-btn" id="reset-font" title="Fonte padrão">
+                    A
+                </button>
+                <button class="font-btn" id="increase-font" title="Aumentar fonte">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Buscar música...">
+            </div>
+        </div>
+        
+        <div class="music-list" id="music-list">
+            <!-- As músicas serão inseridas aqui pelo JavaScript -->
+        </div>
+        
+        <!-- Menu de Navegação no Final -->
+        <div class="liturgy-menu">
+            <h2><i class="fas fa-list-alt"></i> Navegação Rápida</h2>
+            <div class="liturgy-links" id="liturgy-links">
+                <!-- Os links serão gerados pelo JavaScript -->
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-cross"></i>
+                    <span>Celebração Eucarística</span>
+                </div>
+                <div class="footer-actions">
+                    <button class="action-btn" id="expand-all">
+                        <i class="fas fa-expand"></i> Expandir Tudo
+                    </button>
+                    <button class="action-btn" id="collapse-all">
+                        <i class="fas fa-compress"></i> Recolher Tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das músicas para a celebração do Padre Guto
+        const musicData = [
+            {
+                moment: "Entrada",
+                icon: "fas fa-door-open",
+                songs: [
+                    {
+                        title: "FESTA DO CORDEIRO",
+                        key: "C (Bb)",
+                        lyrics: `Cantai, cantai ao Senhor Deus 
+Cantai, sua glória entre as nações 
+Entrai com alegria, dons e oferendas 
+Nos átrios do Senhor 
+
+Louvai, louvai ao Senhor Deus 
+Louvai, aquele que venceu 
+Na Cruz nos deu a vida, curou nossas feridas 
+Seu sangue nos lavou 
+
+Trazei o mundo inteiro à festa do Cordeiro 
+Vinde, vinde celebrar 
+
+Reina o Senhor, eterno é o Seu Amor 
+Vestido de glória e majestade está aqui 
+Reina o Senhor, eterno é o Seu Amor 
+Sua beleza tudo recria, tudo refaz 
+
+Cantai, cantai ao Senhor Deus 
+Cantai, sua glória entre as nações 
+Entrai com alegria, dons e oferendas 
+Nos átrios do Senhor 
+
+Louvai, louvai ao Senhor Deus 
+Louvai, aquele que venceu 
+Na Cruz nos deu a vida, curou nossas feridas 
+Seu sangue nos lavou 
+
+Exultem de alegria 
+Os céus e toda a terra 
+Diante do Cordeiro Vencedor 
+
+Reina o Senhor, eterno é o Seu Amor 
+Vestido de glória e majestade está aqui 
+Reina o Senhor, eterno é o Seu Amor 
+Sua beleza tudo recria, tudo refaz 
+
+Reina o Senhor, eterno é o Seu Amor 
+Vestido de glória e majestade está aqui 
+Reina o Senhor, eterno é o Seu Amor 
+Sua beleza tudo recria, tudo refaz 
+
+Reina o Senhor 
+Reina o Senhor 
+Reina o Senhor`
+                    }
+                ]
+            },
+            {
+                moment: "Ato Penitencial",
+                icon: "fas fa-hands-praying",
+                songs: [
+                    {
+                        title: "KIRIE CAPELLA",
+                        key: "A",
+                        lyrics: `Senhor, que viestes ao mundo para nos salvar, tem piedade de nós 
+
+Kyrie, Kyrie, Kyrie Eleison 
+Kyrie, Kyrie, Kyrie Eleison 
+
+Ó Cristo, que continuais a nos visitar, tem piedade de nós 
+
+Christe, Christe, Christe Eleison 
+Christe, Christe, Christe Eleison 
+
+Senhor, que vireis um dia para nos julgar, tem piedade de nós 
+
+Kyrie, Kyrie, Kyrie Eleison 
+Kyrie, Kyrie, Kyrie Eleison`
+                    }
+                ]
+            },
+            {
+                moment: "Glória",
+                icon: "fas fa-star",
+                songs: [
+                    {
+                        title: "GLÓRIA",
+                        key: "Am",
+                        lyrics: `Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Senhor Deus, Rei dos céus, Deus Pai onipotente 
+
+Vos louvamos, bendizemos, adoramos 
+
+Nós Vos glorificamos e nós Vos damos graças, por Vossa  
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Jesus Cristo, Senhor Deus, Filho único do Pai 
+
+Cordeiro de Deus que tirais o pecado do mundo, tende piedade 
+
+Vós que estais a direita do Pai, tende piedade 
+
+Vós que tirais o pecado do mundo, tende piedade, acolhei a nossa súplica 
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Só Vós sois o Santo, o Senhor, o Altíssimo, só Vós 
+
+Jesus Cristo, com o Espírito e o Pai, em sua  
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz 
+
+Glória, glória a Deus nas alturas 
+
+Ô, ô glória e a nós a Sua paz`
+                    }
+                ]
+            },
+            {
+                moment: "Salmo",
+                icon: "fas fa-book-bible",
+                songs: [
+                    {
+                        title: "SALMO",
+                        key: "D",
+                        lyrics: `Responsório Sl 90(91),1-2.3-4.5-6.10-11 (R. 11) 
+
+- O Senhor deu uma ordem aos seus anjos, para em todos os caminhos te guardarem. 
+
+- Quem habita ao abrigo do Altíssimo e vive à sombra do Senhor onipotente, diz ao Senhor: "Sois meu refúgio e proteção, sois o meu Deus, no qual confio inteiramente".  
+
+- O Senhor deu uma ordem aos seus anjos, para em todos os caminhos te guardarem. 
+
+- Do caçador e do seu laço ele te livra. Ele te salva da palavra que destrói. Com suas asas haverá de proteger-te, com seu escudo e suas armas, defender-te.  
+
+- O Senhor deu uma ordem aos seus anjos, para em todos os caminhos te guardarem. 
+
+- Não temerás terror algum durante a noite, nem a flecha disparada em pleno dia nem a peste que caminha pelo escuro, nem a desgraça que devasta ao meio-dia. 
+
+- O Senhor deu uma ordem aos seus anjos, para em todos os caminhos te guardarem. 
+
+- Nenhum mal há de chegar perto de ti, nem a desgraça baterá à tua porta; pois o Senhor deu uma ordem a seus anjos para em todos os caminhos te guardarem. 
+
+- O Senhor deu uma ordem aos seus anjos, para em todos os caminhos te guardarem.`
+                    }
+                ]
+            },
+            {
+                moment: "Aclamação",
+                icon: "fas fa-music",
+                songs: [
+                    {
+                        title: "TUA PALAVRA",
+                        key: "D",
+                        lyrics: `Aleluia, aleluia, aleluia! 
+
+Aleluia, aleluia, aleluia! 
+
+Tua palavra é como fogo 
+Que faz arder o coração 
+Traz a verdade e ilumina a nossa vida 
+
+Tua palavra é como fogo 
+Que faz arder o coração 
+Traz a verdade e ilumina a nossa vida 
+
+Aleluia, aleluia, aleluia! 
+Aleluia, aleluia, aleluia! 
+
+Tua palavra é como fogo 
+Que faz arder o coração 
+Traz a verdade e ilumina a nossa vida 
+
+Tua palavra é como fogo 
+Que faz arder o coração 
+Traz a verdade e ilumina a nossa vida 
+
+Aleluia, aleluia, aleluia! 
+Aleluia, aleluia, aleluia! 
+
+Aleluia, aleluia, aleluia! 
+Aleluia, aleluia, aleluia!`
+                    }
+                ]
+            },
+            {
+                moment: "Ofertório",
+                icon: "fas fa-gift",
+                songs: [
+                    {
+                        title: "SEREI TEU",
+                        key: "D",
+                        lyrics: `Numa oferta de amor 
+Sacrifício de louvor 
+Minha vida, eu quero hoje Te entregar 
+Me perder em Teu amor 
+Encontrar o meu valor 
+Na certeza de que minha única riqueza 
+És Tu Senhor 
+
+Eu quero tudo ofertar porque eu Te amo 
+Me comprometer me doar 
+Meu amado 
+
+Eu quero tudo ofertar porque eu Te amo 
+Me comprometer me doar 
+Meu amado 
+
+Sim, deixo-me podar 
+Deixo-me formar por Ti 
+Esvazia-me 
+Oh vem, vem me modelar 
+Desenhar Teu rosto em mim 
+E pra sempre assim, serei Teu 
+
+Eu quero tudo ofertar porque eu Te amo 
+Me comprometer me doar 
+Meu amado 
+
+Oh sim, deixo-me podar 
+Deixo-me formar por Ti 
+Esvazia-me 
+Oh vem, vem me modelar 
+Desenhar Teu rosto em mim 
+E pra sempre assim 
+
+Sim, deixo-me podar 
+Deixo-me formar por Ti 
+Esvazia-me 
+Oh vem, vem me modelar 
+Desenhar Teu rosto em mim 
+E pra sempre assim, serei Teu! 
+Serei Teu!`
+                    }
+                ]
+            },
+            {
+                moment: "Santo",
+                icon: "fas fa-church",
+                songs: [
+                    {
+                        title: "SANTO É O SENHOR",
+                        key: "Bm",
+                        lyrics: `Santo, Santo, Santo é o Senhor 
+Santo, Santo, Santo é o Senhor 
+
+Céus e terra proclamam a vossa glória 
+Hosana, Hosana, Hosana, Hosana nas alturas 
+Hosana, Hosana, Hosana, Hosana nas alturas 
+
+Santo, Santo, Santo é o Senhor 
+Santo, Santo, Santo é o Senhor 
+
+Bendito o que vem em nome do Senhor 
+Hosana, Hosana, Hosana, Hosana nas alturas 
+Hosana, Hosana, Hosana, Hosana nas alturas 
+
+Santo, Santo, Santo é o Senhor 
+Santo, Santo, Santo é o Senhor 
+
+Santo é o Senhor (Santo é o Senhor) 
+Santo é o Senhor`
+                    }
+                ]
+            },
+            {
+                moment: "Comunhão",
+                icon: "fas fa-wine-glass-alt",
+                songs: [
+                    {
+                        title: "DE CORAÇÃO",
+                        key: "E",
+                        lyrics: `Tão distante e tão próximo 
+Tão oculto e tão claro 
+Ele é o princípio de um plano de amor 
+O próprio amor encerrado no altar 
+Presença doce incomparável 
+Grande mistério, a Salvação 
+Humildemente vinho e pão 
+É Jesus Cristo! Ele é o pão da vida 
+É Jesus Cristo! 
+Alimento vivo em meio a nós 
+Só entenderá seu amor 
+Quem o receber, quem o receber 
+De coração`
+                    }
+                ]
+            },
+            {
+                moment: "Pós-Comunhão",
+                icon: "fas fa-praying-hands",
+                songs: [
+                    {
+                        title: "ETERNA GRATIDÃO",
+                        key: "C",
+                        lyrics: `Por este amor em meu peito que me inflama e me faz dizer sim 
+Por esta paz infinita que eu sinto dentro de mim 
+Por esta dor tão bendita que me une ao teu altar, à Tua cruz 
+Por me chamar a viver ao Teu lado e sempre te amar 
+
+Gratidão, Senhor, por Teu corpo e por Teu sangue 
+Pois Eles me farão ir até o fim, Jesus 
+Na Tua Santa Missa eu sempre me farei eterna 
+Gratidão, por Teu Corpo e por Teu Sangue 
+Pois eles me farão ir até o fim, Jesus 
+Na Tua Santa Missa eu sempre me farei gratidão`
+                    }
+                ]
+            },
+            {
+                moment: "Final",
+                icon: "fas fa-flag-checkered",
+                songs: [
+                    {
+                        title: "TU ÉS SACERDOTE PARA SEMPRE",
+                        key: "C",
+                        lyrics: `Tu és Sacerdote eternamente 
+Segundo a ordem do rei Melquisedec 
+
+Tu és Sacerdote eternamente 
+Segundo a ordem do rei Melquisedec 
+
+Palavra do Senhor ao meu Senhor 
+Assenta-te ao lado meu direito 
+Até que eu ponha os inimigos seus 
+Como escabelo por debaixo de seus pés! 
+
+Tu és Sacerdote eternamente 
+Segundo a ordem do rei Melquisedec 
+
+O Senhor estenderá desde Sião 
+Vosso cetro de poder pois Ele diz 
+Domina com vigor teus inimigos 
+Domina com vigor teus inimigos 
+
+Tu és Sacerdote eternamente 
+Segundo a ordem do rei Melquisedec 
+
+Tu és príncipe desde o dia em que nasceste 
+Na glória e explendor da santidade 
+Como orvalho, antes da aurora, eu te gerei 
+Jurou o senhor e manterá sua palavra 
+Tu és sacerdote eternamente 
+Segundo a ordem do rei Melquisedec 
+
+Tu és Sacerdote eternamente 
+Segundo a ordem do rei Melquisedec`
+                    }
+                ]
+            }
+        ];
+
+        // Função para criar links da liturgia
+        function createLiturgyLinks() {
+            const liturgyContainer = document.getElementById('liturgy-links');
+            liturgyContainer.innerHTML = '';
+            
+            musicData.forEach((moment, index) => {
+                const link = document.createElement('a');
+                link.className = 'liturgy-link';
+                link.href = `#moment-${index}`;
+                link.innerHTML = `
+                    <i class="${moment.icon}"></i>
+                    <span>${moment.moment}</span>
+                `;
+                
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = document.getElementById(`moment-${index}`);
+                    if (targetSection) {
+                        // Expande a seção
+                        const content = targetSection.querySelector('.moment-content');
+                        content.classList.add('expanded');
+                        const arrow = targetSection.querySelector('.moment-arrow');
+                        arrow.textContent = '▲';
+                        
+                        // Rola suavemente até a seção
+                        targetSection.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+                
+                liturgyContainer.appendChild(link);
+            });
+        }
+
+        // Função para renderizar as músicas
+        function renderMusicList() {
+            const musicListContainer = document.getElementById('music-list');
+            musicListContainer.innerHTML = '';
+            
+            musicData.forEach((moment, momentIndex) => {
+                const momentSection = document.createElement('div');
+                momentSection.className = 'moment-section';
+                momentSection.id = `moment-${momentIndex}`;
+                
+                const momentHeader = document.createElement('div');
+                momentHeader.className = 'moment-header';
+                momentHeader.innerHTML = `
+                    <h2><i class="${moment.icon} moment-icon"></i> ${moment.moment}</h2>
+                    <span class="moment-arrow">▼</span>
+                `;
+                
+                const momentContent = document.createElement('div');
+                momentContent.className = 'moment-content';
+                
+                moment.songs.forEach((song, songIndex) => {
+                    const songItem = document.createElement('div');
+                    songItem.className = 'song-item';
+                    songItem.innerHTML = `
+                        <div class="song-title">
+                            <span>${song.title}</span>
+                            <span class="song-key">${song.key}</span>
+                        </div>
+                        <div class="song-lyrics">${formatLyrics(song.lyrics)}</div>
+                    `;
+                    
+                    momentContent.appendChild(songItem);
+                });
+                
+                // Adicionar evento de clique para expandir/contrair o momento
+                momentHeader.addEventListener('click', function() {
+                    momentContent.classList.toggle('expanded');
+                    const arrow = this.querySelector('.moment-arrow');
+                    arrow.textContent = momentContent.classList.contains('expanded') ? '▲' : '▼';
+                });
+                
+                momentSection.appendChild(momentHeader);
+                momentSection.appendChild(momentContent);
+                musicListContainer.appendChild(momentSection);
+            });
+        }
+
+        // Função para tornar a liturgia expansível
+        function setupLiturgyExpansion() {
+            const liturgyHeader = document.querySelector('.liturgy-header');
+            const liturgyContent = document.querySelector('.liturgy-content');
+            const liturgyArrow = document.querySelector('.liturgy-arrow');
+            
+            liturgyHeader.addEventListener('click', function() {
+                liturgyContent.classList.toggle('expanded');
+                liturgyArrow.textContent = liturgyContent.classList.contains('expanded') ? '▲' : '▼';
+            });
+        }
+
+        // Função para formatar acordes nas letras
+        function formatLyrics(lyrics) {
+            // Destacar acordes entre colchetes
+            return lyrics.replace(/\[(.*?)\]/g, '<span class="chord">[$1]</span>');
+        }
+
+        // Funções para controle de fonte
+        function increaseFontSize() {
+            const root = document.documentElement;
+            let currentSize = parseFloat(getComputedStyle(root).getPropertyValue('--font-size'));
+            if (currentSize < 22) {
+                root.style.setProperty('--font-size', (currentSize + 1) + 'px');
+            }
+        }
+
+        function decreaseFontSize() {
+            const root = document.documentElement;
+            let currentSize = parseFloat(getComputedStyle(root).getPropertyValue('--font-size'));
+            if (currentSize > 12) {
+                root.style.setProperty('--font-size', (currentSize - 1) + 'px');
+            }
+        }
+
+        function resetFontSize() {
+            document.documentElement.style.setProperty('--font-size', '16px');
+        }
+
+        // Função para expandir/recolher todas as seções
+        function expandAll() {
+            document.querySelectorAll('.moment-content').forEach(content => {
+                content.classList.add('expanded');
+            });
+            document.querySelectorAll('.moment-arrow').forEach(arrow => {
+                arrow.textContent = '▲';
+            });
+            document.querySelector('.liturgy-content').classList.add('expanded');
+            document.querySelector('.liturgy-arrow').textContent = '▲';
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.moment-content').forEach(content => {
+                content.classList.remove('expanded');
+            });
+            document.querySelectorAll('.moment-arrow').forEach(arrow => {
+                arrow.textContent = '▼';
+            });
+            document.querySelector('.liturgy-content').classList.remove('expanded');
+            document.querySelector('.liturgy-arrow').textContent = '▼';
+        }
+
+        // Função de busca
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                document.querySelectorAll('.moment-section').forEach(section => {
+                    const momentHeader = section.querySelector('.moment-header h2').textContent.toLowerCase();
+                    const songs = section.querySelectorAll('.song-item');
+                    let hasMatch = false;
+                    
+                    songs.forEach(song => {
+                        const title = song.querySelector('.song-title span').textContent.toLowerCase();
+                        const lyrics = song.querySelector('.song-lyrics').textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm) || lyrics.includes(searchTerm)) {
+                            song.style.display = 'block';
+                            hasMatch = true;
+                        } else {
+                            song.style.display = 'none';
+                        }
+                    });
+                    
+                    // Mostrar/ocultar seção baseado nos resultados
+                    section.style.display = hasMatch || momentHeader.includes(searchTerm) ? 'block' : 'none';
+                });
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Definir data atual
+            const now = new Date();
+            const day = now.getDate().toString().padStart(2, '0');
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const year = now.getFullYear();
+            document.getElementById('current-date').textContent = `${day}/${month}/${year}`;
+            
+            // Criar links da liturgia
+            createLiturgyLinks();
+            
+            // Renderizar músicas
+            renderMusicList();
+            
+            // Configurar expansão da liturgia
+            setupLiturgyExpansion();
+            
+            // Adicionar eventos aos botões de controle de fonte
+            document.getElementById('increase-font').addEventListener('click', increaseFontSize);
+            document.getElementById('decrease-font').addEventListener('click', decreaseFontSize);
+            document.getElementById('reset-font').addEventListener('click', resetFontSize);
+            
+            // Adicionar eventos aos botões de expandir/recolher
+            document.getElementById('expand-all').addEventListener('click', expandAll);
+            document.getElementById('collapse-all').addEventListener('click', collapseAll);
+            
+            // Configurar busca
+            setupSearch();
+        });
+    </script>
+</body>
+</html>
